@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+backend/venv/
+
+# Environment files
+.env
+
+# Qt/CMake build artifacts
+src/build/
+src/.qtcreator/
+*.user
+*.user.*
+*.pro.user
+*.qmake.stash
+
+# IDE files
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Data
+backend/privateai/chroma_db/

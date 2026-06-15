@@ -1,0 +1,838 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SmartPDFChat – Sandra AI Deep Space Theme v3
+   ═══════════════════════════════════════════════════════════════════════════
+   All colors are SOLID OPAQUE — Qt QSS does not support true transparency
+   on non-top-level widgets reliably. rgba() is only used for borders.
+
+   Palette:
+     Space Black : #0c0f14
+     Deep Navy   : #0e1520
+     Panel       : #111827
+     Card        : #131c30
+     Composer    : #151e35
+     Border Dim  : #1e2d50
+     Border Med  : #253d6e
+     Accent      : #1d5bd6
+     Bright      : #3b82f6
+     Text        : #ccdaef
+     Muted       : #5a7296
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Global ─────────────────────────────────────────────────────────────── */
+* {
+    font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+    outline: none;
+}
+
+QWidget {
+    font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+    color: #ccdaef;
+}
+
+QPushButton:focus, QLineEdit:focus, QPlainTextEdit:focus, QTextBrowser:focus {
+    outline: none;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   Login / Auth
+   ═════════════════════════════════════════════════════════════════════════════ */
+QWidget#loginDialog {
+    background: qlineargradient(x1:0.5, y1:0, x2:0.5, y2:1,
+        stop:0 #0c0f14,
+        stop:0.6 #0e1520,
+        stop:1 #0c0f14);
+}
+
+QWidget#heroPanel, QWidget#formPanel {
+    background: transparent;
+}
+
+QFrame#loginCard {
+    background-color: #111827;
+    border: 1px solid #1e2d50;
+    border-radius: 20px;
+}
+
+QFrame#signInCard {
+    background-color: #111827;
+    border: 1px solid #1e2d50;
+    border-radius: 20px;
+}
+
+QLabel#loginTitle {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+QLabel#signInTitle {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+QLabel#loginSubtitle {
+    color: #5a7296;
+    font-size: 14px;
+}
+
+/* ── Auth Fields ─────────────────────────────────────────────────────────── */
+QLineEdit#authField {
+    background-color: #0e1520;
+    border: 1.5px solid #1e2d50;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #dce6f5;
+    selection-background-color: #1d5bd6;
+}
+
+QLineEdit#authField:focus {
+    border-color: #8b5cf6;
+    background-color: #111827;
+}
+
+QLineEdit#authField::placeholder {
+    color: #3d5070;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+QPushButton#primaryButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #2563eb,
+        stop:1 #8b5cf6);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 32px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+QPushButton#primaryButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #3b82f6,
+        stop:1 #a78bfa);
+}
+
+QPushButton#primaryButton:pressed {
+    background-color: #6d28d9;
+}
+
+QPushButton#secondaryButton {
+    background: transparent;
+    color: #3b82f6;
+    border: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QPushButton#secondaryButton:hover {
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+QPushButton#linkButton {
+    background: transparent;
+    color: #3b82f6;
+    border: none;
+    padding: 6px 12px;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+QPushButton#linkButton:hover {
+    color: #93c5fd;
+}
+
+QLabel#authError {
+    color: #fca5a5;
+    font-size: 12px;
+    background-color: #2a1215;
+    border: 1px solid #5a2023;
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+
+QLabel#robotLabel {
+    background: transparent;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   Welcome Widget (first-run)
+   ═════════════════════════════════════════════════════════════════════════════ */
+QWidget#welcomeRoot {
+    background: qlineargradient(x1:0.5, y1:0, x2:0.5, y2:1,
+        stop:0 #0c0f14,
+        stop:0.65 #0e1520,
+        stop:1 #0c0f14);
+}
+
+QLabel#welcomeTitle {
+    color: #ffffff;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+QLabel#welcomeSubtitle {
+    color: #5a7296;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+QPushButton#welcomePrimaryButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #2563eb,
+        stop:1 #8b5cf6);
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    padding: 18px 48px;
+    font-size: 16px;
+    font-weight: 700;
+    min-height: 56px;
+}
+
+QPushButton#welcomePrimaryButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #3b82f6,
+        stop:1 #a78bfa);
+}
+
+QPushButton#welcomePrimaryButton:pressed {
+    background-color: #6d28d9;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   Main Window
+   ═════════════════════════════════════════════════════════════════════════════ */
+QWidget#mainRoot {
+    background: qlineargradient(x1:0.5, y1:0, x2:0.5, y2:1,
+        stop:0 #0c0f14,
+        stop:1 #0e1520);
+}
+
+QWidget#rightContainer {
+    background: transparent;
+}
+
+QWidget#topHeaderBar {
+    background-color: #0c0f14;
+    border-bottom: 1px solid #1a2440;
+}
+
+QPushButton#sidebarToggleBtn {
+    background-color: #111827;
+    border: 1px solid #1e2d50;
+    color: #6a8ab5;
+    font-size: 14px;
+    border-radius: 7px;
+}
+
+QPushButton#sidebarToggleBtn:hover {
+    background-color: #151e35;
+    border-color: #253d6e;
+    color: #ffffff;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   Sidebar — near-black with subtle blue-tinted border
+   ═════════════════════════════════════════════════════════════════════════════ */
+QWidget#sidebar {
+    background-color: #0a0d13;
+    border-right: 1px solid #1a2440;
+}
+
+QWidget#sidebarBrand {
+    background: transparent;
+}
+
+QLabel#sidebarAppName {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+QLabel#sidebarAppSub {
+    color: #3d5070;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+QLabel#sidebarSectionLabel {
+    color: #3d5070;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    padding-left: 18px;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+QPushButton#sidebarNewBtn {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #2563eb,
+        stop:1 #8b5cf6);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 8px 14px;
+    text-align: left;
+}
+
+QPushButton#sidebarNewBtn:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #3b82f6,
+        stop:1 #a78bfa);
+}
+
+QPushButton#sidebarNewBtn:pressed {
+    background-color: #6d28d9;
+}
+
+QPushButton#sidebarNavBtn {
+    background: transparent;
+    color: #5a7296;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 1px 12px;
+    text-align: left;
+}
+
+QPushButton#sidebarNavBtn:hover {
+    background-color: #151e35;
+    color: #ccdaef;
+}
+
+QPushButton#sidebarNavBtn[active="true"] {
+    background-color: #1e152f;
+    color: #c084fc;
+    font-weight: 700;
+}
+
+/* ── Session Items ───────────────────────────────────────────────────────── */
+QWidget#sessionRow {
+    background: transparent;
+    border-radius: 9px;
+    margin: 1px 10px;
+}
+
+QWidget#sessionRow:hover {
+    background-color: #131c30;
+}
+
+QPushButton#sessionItem {
+    background: transparent;
+    color: #4a6890;
+    border: none;
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+}
+
+QPushButton#sessionItem:hover {
+    color: #ccdaef;
+}
+
+QPushButton#sessionDeleteBtn {
+    background: transparent;
+    border: none;
+    color: #3d5070;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+QPushButton#sessionDeleteBtn:hover {
+    color: #fca5a5;
+    background-color: #2a1215;
+}
+
+QPushButton#sessionRenameBtn {
+    background: transparent;
+    border: none;
+    color: #3d5070;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+QPushButton#sessionRenameBtn:hover {
+    color: #a78bfa;
+    background-color: #1e152f;
+}
+
+/* ── Sidebar User Footer ─────────────────────────────────────────────────── */
+QWidget#sidebarUser {
+    border-top: 1px solid #1a2440;
+    background-color: #080b10;
+}
+
+QLabel#avatarCircle {
+    background-color: #8b5cf6;
+    color: #ffffff;
+    border-radius: 18px;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+QLabel#sidebarUsername {
+    color: #ccdaef;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QLabel#sidebarUserSub {
+    color: #3d5070;
+    font-size: 11px;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   Chat Widget — THE SANDRA AI GLOW
+   The dramatic bottom-up blue radial glow is achieved with a steep
+   vertical gradient: near-black at top → intense blue at bottom.
+   ═════════════════════════════════════════════════════════════════════════════ */
+QWidget#chatRoot[empty="true"] {
+    background: qradialgradient(cx:0.5, cy:0.48, radius:0.45, fx:0.5, fy:0.48,
+        stop:0    #4c1d95,
+        stop:0.25 #1e1b4b,
+        stop:0.55 #0b1122,
+        stop:1.0  #07090f);
+}
+
+QWidget#chatRoot[empty="false"] {
+    background: #07090f;
+}
+
+QWidget#chatWelcomeContainer {
+    background: transparent;
+}
+
+QLabel#chatGreetingLabel {
+    color: #c8d8f0;
+    font-size: 34px;
+    font-weight: 300;
+    letter-spacing: -0.8px;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+QLabel#chatTitle {
+    color: #c0d0e8;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+QLabel#chatSubtitle {
+    color: #3d5070;
+    font-size: 12px;
+}
+
+QFrame#chatHistoryFrame {
+    background-color: transparent;
+    border: none;
+}
+
+QTextBrowser#chatHistory {
+    background-color: transparent;
+    border: none;
+    color: #ccdaef;
+    font-size: 14px;
+    line-height: 1.6;
+    selection-background-color: #1d5bd6;
+}
+
+QTextBrowser#chatHistory QScrollBar:vertical {
+    width: 5px;
+    background: transparent;
+}
+
+QTextBrowser#chatHistory QScrollBar::handle:vertical {
+    background-color: #253d6e;
+    border-radius: 3px;
+    min-height: 36px;
+}
+
+QTextBrowser#chatHistory QScrollBar::add-line:vertical,
+QTextBrowser#chatHistory QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+/* ── Chat Composer — solid dark pill with blue border ────────────────────── */
+QFrame#chatComposerFrame {
+    background-color: #0d111e;
+    border: 2px solid #8b5cf6;
+    border-radius: 16px;
+}
+
+QFrame#chatComposerFrame:focus-within {
+    border-color: #a78bfa;
+    background-color: #0f1426;
+}
+
+QPlainTextEdit#chatComposer {
+    background-color: transparent;
+    border: none;
+    padding: 2px 2px;
+    color: #dce6f5;
+    font-size: 13px;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    selection-background-color: #1d5bd6;
+}
+
+QPlainTextEdit#chatComposer:focus {
+    background-color: transparent;
+    border: none;
+}
+
+/* ── Attach PDF Button ───────────────────────────────────────────────────── */
+QPushButton#chatAttachButton {
+    background-color: #162040;
+    color: #6a8ab5;
+    border: 1px solid #253d6e;
+    border-radius: 9px;
+    padding: 1px 8px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+QPushButton#chatAttachButton:hover {
+    background-color: #1a2850;
+    color: #ffffff;
+    border-color: #3b82f6;
+}
+
+QPushButton#chatAttachButton:pressed {
+    background-color: #111827;
+}
+
+/* ── Send Button ─────────────────────────────────────────────────────────── */
+QPushButton#chatSendButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #2563eb,
+        stop:1 #8b5cf6);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+QPushButton#chatSendButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #3b82f6,
+        stop:1 #a78bfa);
+}
+
+QPushButton#chatSendButton:pressed {
+    background-color: #6d28d9;
+}
+
+/* ── PDF Attachment Bar ──────────────────────────────────────────────────── */
+QWidget#pdfAttachmentBar {
+    background-color: #131c30;
+    border: 1px solid #1e2d50;
+    border-radius: 10px;
+    padding: 2px 8px;
+}
+
+QLabel#pdfBarIcon {
+    font-size: 14px;
+}
+
+QLabel#pdfBarName {
+    color: #8aa0c5;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+QProgressBar#pdfBarProgress {
+    background-color: #1a2440;
+    border: none;
+    border-radius: 2px;
+}
+
+QProgressBar#pdfBarProgress::chunk {
+    background-color: #8b5cf6;
+    border-radius: 2px;
+}
+
+QPushButton#pdfBarRemove {
+    background: transparent;
+    color: #4a6890;
+    border: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QPushButton#pdfBarRemove:hover {
+    color: #fca5a5;
+}
+
+/* ── Typing Indicator ────────────────────────────────────────────────────── */
+QLabel#typingLabel {
+    color: #4a6890;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* ── Chat Search Box ─────────────────────────────────────────────────────── */
+QLineEdit#chatSearchBox {
+    background-color: #111827;
+    border: 1.5px solid #1e2d50;
+    border-radius: 10px;
+    padding: 0 12px;
+    color: #ccdaef;
+    font-size: 13px;
+}
+
+QLineEdit#chatSearchBox:focus {
+    border-color: #a78bfa;
+    background-color: #151e35;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   Dashboard
+   ═════════════════════════════════════════════════════════════════════════════ */
+QWidget#dashboardRoot {
+    background: transparent;
+}
+
+QWidget#dashboardLeftCol {
+    background: transparent;
+}
+
+QWidget#dashboardRightCol {
+    background: transparent;
+}
+
+QLabel#dashboardRobotLabel {
+    background: transparent;
+}
+
+QLabel#dashboardGreeting {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+QLabel#dashboardSubGreeting {
+    color: #5a7296;
+    font-size: 15px;
+}
+
+QLabel#dashboardSectionTitle {
+    color: #3d5070;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    padding-left: 48px;
+    margin-top: 28px;
+    margin-bottom: 12px;
+}
+
+QPushButton#quickActionCard {
+    background-color: #111827;
+    border: 1px solid #1e2d50;
+    border-radius: 18px;
+    text-align: left;
+}
+
+QPushButton#quickActionCard:hover {
+    background-color: #162040;
+    border-color: #8b5cf6;
+}
+
+QLabel#quickActionIcon {
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+QLabel#quickActionTitle {
+    color: #ccdaef;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+QLabel#quickActionDesc {
+    color: #5a7296;
+    font-size: 12px;
+}
+
+QWidget#statCard {
+    background-color: #111827;
+    border: 1px solid #1e2d50;
+    border-radius: 16px;
+}
+
+QLabel#statValue {
+    color: #c084fc;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+QLabel#statLabel {
+    color: #4a6890;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+QWidget#recentDocItem {
+    background-color: #111827;
+    border: 1px solid #1e2d50;
+    border-radius: 12px;
+    margin: 4px 48px;
+}
+
+QWidget#recentDocItem:hover {
+    background-color: #162040;
+    border-color: #8b5cf6;
+}
+
+QLabel#recentDocName {
+    color: #ccdaef;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QLabel#recentDocMeta {
+    color: #3d5070;
+    font-size: 11px;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   Notes Widget
+   ═════════════════════════════════════════════════════════════════════════════ */
+QWidget#notesRoot {
+    background: transparent;
+}
+
+QLabel#notesTitle {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+QWidget#noteCard {
+    background-color: #111827;
+    border: 1px solid #1e2d50;
+    border-radius: 16px;
+}
+
+QLabel#noteMeta {
+    color: #3d5070;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+QLabel#noteText {
+    color: #ccdaef;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+QPushButton#noteDeleteBtn {
+    background: transparent;
+    border: none;
+    color: #3d5070;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+QPushButton#noteDeleteBtn:hover {
+    color: #fca5a5;
+    background-color: #2a1215;
+}
+
+QLabel#notesEmptyLabel {
+    color: #3d5070;
+    font-size: 14px;
+    font-style: italic;
+    margin-top: 40px;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   Global Scrollbars — ultra-thin
+   ═════════════════════════════════════════════════════════════════════════════ */
+QScrollBar:vertical {
+    background: transparent;
+    width: 5px;
+    margin: 0;
+}
+
+QScrollBar::handle:vertical {
+    background: #253d6e;
+    border-radius: 3px;
+    min-height: 32px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #3b82f6;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical,
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    height: 0;
+    background: transparent;
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 5px;
+    margin: 0;
+}
+
+QScrollBar::handle:horizontal {
+    background: #253d6e;
+    border-radius: 3px;
+    min-width: 32px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #3b82f6;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal,
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    width: 0;
+    background: transparent;
+}
+
+/* ── Misc ────────────────────────────────────────────────────────────────── */
+QLabel#placeholderPage {
+    color: #3d5070;
+    font-size: 16px;
+    font-style: italic;
+}
+
+QStackedWidget#contentStack {
+    background: transparent;
+}
+
+QWidget#signupWidget {
+    background: qlineargradient(x1:0.5, y1:0, x2:0.5, y2:1,
+        stop:0 #0c0f14,
+        stop:0.6 #0e1520,
+        stop:1 #0c0f14);
+}
